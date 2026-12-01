@@ -1,25 +1,25 @@
 :root {
-  --app-width: 720px;
+  --app-width: 480px;
 
-  --color-bg: #FAF9F6;
+  --color-bg: #FAFAF8;
   --color-white: #FFFFFF;
   --color-primary: #626B53;
   --color-primary-dark: #4D5541;
-  --color-text: #30312D;
+  --color-text: #2C2D29;
   --color-sub: #5F6259;
-  --color-muted: #777970;
-  --color-line: #E5E3DE;
+  --color-muted: #73766E;
+  --color-line: #E6E7E2;
   --color-disabled: #BCBEB6;
-  --color-image: #F0EDE7;
+  --color-image: #F2F1ED;
 
   --radius-sm: 6px;
   --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-lg: 10px;
   --radius-full: 100px;
 
-  --space-page: 24px;
-  --shadow-app: 0 0 30px rgba(0, 0, 0, 0.03);
-  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.025);
+  --space-page: 18px;
+  --shadow-app: 0 0 24px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.02);
 
   --font-body: "Pretendard", "Noto Sans KR", sans-serif;
 }
@@ -30,7 +30,7 @@
 
 body {
   margin: 0;
-  background-color: #F0EFEC;
+  background-color: #EDEEEA;
   color: var(--color-text);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -63,7 +63,8 @@ button {
 
 .btn {
   display: inline-block;
-  padding: 15px 24px;
+  padding: 13px 20px;
+  min-height: 44px;
   border: none;
   border-radius: var(--radius-sm);
   background-color: var(--color-primary);
@@ -90,8 +91,8 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 20px var(--space-page);
+  gap: 8px;
+  padding: 16px var(--space-page);
   background-color: var(--color-white);
   border-bottom: 1px solid var(--color-line);
 }
@@ -99,9 +100,10 @@ button {
 .logo {
   margin: 0;
   color: var(--color-text);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.7px;
+  white-space: nowrap;
 
   a {
     color: inherit;
@@ -111,8 +113,8 @@ button {
 .nav {
   display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: 13px;
+  gap: 12px;
+  font-size: 12px;
 
   a {
     color: var(--color-muted);
@@ -135,45 +137,45 @@ button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  min-width: 20px;
-  height: 20px;
-  margin-left: 5px;
-  padding: 0 6px;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 4px;
+  padding: 0 5px;
   border-radius: var(--radius-full);
   background-color: var(--color-primary);
   color: var(--color-white);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
 }
 
 .content {
   flex: 1;
   min-width: 0;
-  padding: 32px var(--space-page) 48px;
+  padding: 26px var(--space-page) 36px;
 }
 
 .page-title {
   margin: 0;
   color: var(--color-text);
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: -1px;
+  letter-spacing: -0.8px;
   line-height: 1.4;
 }
 
 .desc {
-  margin: 8px 0 28px;
+  margin: 7px 0 22px;
   color: var(--color-muted);
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.6;
   letter-spacing: -0.2px;
 }
 
 .tabs {
   display: flex;
-  gap: 8px;
-  margin: 0 0 24px;
-  padding-bottom: 18px;
+  gap: 5px;
+  margin: 0 0 18px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--color-line);
   overflow-x: auto;
   scrollbar-width: none;
@@ -184,14 +186,16 @@ button {
 }
 
 .tab {
-  flex-shrink: 0;
-  padding: 9px 16px;
+  flex: 1 0 auto;
+  padding: 9px 10px;
+  min-height: 38px;
   border: none;
   border-radius: var(--radius-sm);
   background-color: transparent;
   color: var(--color-muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
+  white-space: nowrap;
   transition: background-color 0.2s, color 0.2s;
 
   &:hover {
@@ -209,7 +213,7 @@ button {
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -217,7 +221,7 @@ button {
 
 .menu-card {
   min-width: 0;
-  padding: 10px;
+  padding: 8px;
   background-color: var(--color-white);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
@@ -230,7 +234,7 @@ button {
 
   &:hover {
     border-color: #ADB2A5;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
   }
 }
 
@@ -240,16 +244,16 @@ button {
   align-items: center;
   aspect-ratio: 5 / 4;
   margin: 0;
-  padding: 20px;
+  padding: 14px;
   background-color: var(--color-image);
   border-radius: var(--radius-sm);
-  font-size: 58px;
+  font-size: 44px;
   text-align: center;
   overflow: hidden;
 
   span {
     display: inline-block;
-    filter: saturate(75%);
+    filter: saturate(80%);
   }
 
   img {
@@ -261,24 +265,25 @@ button {
 }
 
 .name {
-  margin: 12px 4px 6px;
-  color: var(--color-text);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: -0.4px;
-}
-
-.price {
-  margin: 0 4px 6px;
+  margin: 10px 3px 4px;
   color: var(--color-text);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: -0.3px;
+  line-height: 1.5;
+  letter-spacing: -0.4px;
+  word-break: keep-all;
+}
+
+.price {
+  margin: 0 3px 5px;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
 }
 
 .back {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   color: var(--color-muted);
   font-size: 13px;
   font-weight: 500;
@@ -305,40 +310,40 @@ button {
 .detail {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 16px;
+  gap: 20px;
+  padding: 12px;
   background-color: var(--color-white);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
 
   .image {
     aspect-ratio: 5 / 3;
-    padding: 32px;
-    font-size: 110px;
+    padding: 24px;
+    font-size: 88px;
   }
 
   .info {
-    padding: 4px 4px 20px;
+    padding: 4px 4px 16px;
     border-bottom: 1px solid var(--color-line);
   }
 
   .name {
-    margin: 0 0 8px;
-    font-size: 24px;
+    margin: 0 0 6px;
+    font-size: 22px;
     font-weight: 700;
-    letter-spacing: -0.8px;
+    letter-spacing: -0.7px;
   }
 
   .price {
     margin: 0;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
   }
 
   .text {
-    margin: 16px 0 0;
+    margin: 12px 0 0;
     color: var(--color-muted);
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.8;
     word-break: keep-all;
   }
@@ -349,6 +354,7 @@ button {
   justify-content: space-between;
   align-items: center;
   margin: 0;
+  padding: 0 4px;
   color: var(--color-text);
   font-size: 14px;
   font-weight: 600;
@@ -357,7 +363,7 @@ button {
 .qty {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 
   button {
     width: 36px;
@@ -366,7 +372,7 @@ button {
     border-radius: var(--radius-sm);
     background-color: var(--color-white);
     color: var(--color-text);
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 500;
 
     &:hover {
@@ -383,8 +389,8 @@ button {
   }
 
   span {
-    min-width: 24px;
-    font-size: 16px;
+    min-width: 22px;
+    font-size: 15px;
     text-align: center;
   }
 }
@@ -392,13 +398,13 @@ button {
 .cart-layout {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
 }
 
 .cart-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -407,8 +413,8 @@ button {
 .cart-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px;
+  gap: 10px;
+  padding: 10px;
   background-color: var(--color-white);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
@@ -419,8 +425,8 @@ button {
   }
 
   .name {
-    margin: 0 0 6px;
-    font-size: 15px;
+    margin: 0 0 5px;
+    font-size: 14px;
   }
 }
 
@@ -428,16 +434,16 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 68px;
-  height: 68px;
+  width: 56px;
+  height: 56px;
   margin: 0;
   background-color: var(--color-image);
   border-radius: var(--radius-sm);
-  font-size: 32px;
+  font-size: 28px;
   flex-shrink: 0;
 
   span {
-    filter: saturate(75%);
+    filter: saturate(80%);
   }
 
   img {
@@ -450,27 +456,27 @@ button {
 .option {
   margin: 0;
   color: var(--color-muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .item-price {
   margin: 0;
   color: var(--color-text);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .summary {
-  padding: 24px;
+  padding: 18px;
   background-color: var(--color-white);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
 
   h3 {
-    margin: 0 0 22px;
+    margin: 0 0 18px;
     color: var(--color-text);
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
   }
 
@@ -478,21 +484,21 @@ button {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     color: var(--color-muted);
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .sum {
-    margin: 20px 0 24px;
-    padding-top: 20px;
+    margin: 16px 0 20px;
+    padding-top: 16px;
     border-top: 1px solid var(--color-line);
     color: var(--color-text);
-    font-size: 15px;
+    font-size: 14px;
 
     strong {
       color: var(--color-primary);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
     }
   }
@@ -500,9 +506,9 @@ button {
 
 .more {
   display: block;
-  margin-top: 16px;
+  margin-top: 14px;
   color: var(--color-primary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   text-align: center;
 
@@ -512,25 +518,25 @@ button {
 }
 
 .empty {
-  padding: 80px 0;
+  padding: 64px 0;
   color: var(--color-muted);
   font-size: 14px;
   text-align: center;
 
   .btn {
-    margin-top: 18px;
+    margin-top: 16px;
   }
 }
 
 .empty-icon {
-  margin: 0 0 16px;
-  font-size: 48px;
+  margin: 0 0 14px;
+  font-size: 42px;
   filter: saturate(60%);
 }
 
 .done {
-  margin: 24px 0;
-  padding: 48px 24px;
+  margin: 18px 0;
+  padding: 36px 18px;
   background-color: var(--color-white);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
@@ -540,9 +546,9 @@ button {
   h2 {
     margin: 0;
     color: var(--color-text);
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
-    letter-spacing: -0.8px;
+    letter-spacing: -0.6px;
   }
 }
 
@@ -550,71 +556,60 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 24px;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
   border-radius: 50%;
   background-color: #EDF0E7;
   color: var(--color-primary);
-  font-size: 36px;
+  font-size: 30px;
 }
 
 .number {
-  margin: 20px 0 12px;
+  margin: 16px 0 10px;
   color: var(--color-text);
-  font-size: 15px;
+  font-size: 14px;
 
   strong {
     color: var(--color-primary);
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
   }
 }
 
 .done-text {
-  margin: 0 0 28px;
+  margin: 0 0 24px;
   color: var(--color-muted);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.8;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 360px) {
   :root {
-    --space-page: 18px;
-  }
-
-  .header {
-    padding-top: 16px;
-    padding-bottom: 16px;
+    --space-page: 12px;
   }
 
   .logo {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .nav {
-    gap: 12px;
-    font-size: 12px;
+    gap: 8px;
   }
 
-  .menu-grid {
-    gap: 12px;
-  }
-
-  .menu-card {
-    padding: 8px;
-  }
-
-  .image {
-    padding: 12px;
-    font-size: 46px;
+  .tabs {
+    gap: 3px;
   }
 
   .tab {
-    padding: 8px 12px;
+    padding: 8px;
   }
 
-  .name {
-    font-size: 14px;
+  .menu-grid {
+    gap: 8px;
+  }
+
+  .image {
+    font-size: 38px;
   }
 }

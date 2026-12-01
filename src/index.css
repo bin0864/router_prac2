@@ -2,6 +2,7 @@
    색·모서리·그림자처럼 여러 곳에서 쓰는 값은 :root에 변수로 모아 둬요.
    화면별 스타일은 App.scss에서 var(--이름)으로 꺼내 써요. */
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap");
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
 
 :root {
   /* 색 */

@@ -4,9 +4,9 @@ import { Link, NavLink } from 'react-router'
 const Header = ({cartCount}) => {
   return (
     <header className='header'>
-      <h1 className='logo'>
+      <h1 className="logo">
         <Link to="/">
-          ☕ 오늘의 카페
+          🍽️PASTA ROOM
         </Link>
       </h1>
       <nav className="nav">

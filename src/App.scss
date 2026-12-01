@@ -24,6 +24,16 @@
   --font-body: "Pretendard", "Noto Sans KR", sans-serif;
 }
 
+html {
+  scrollbar-gutter: stable both-edges;
+}
+
+@supports not (scrollbar-gutter: stable) {
+  html {
+    overflow-y: scroll;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -172,29 +182,26 @@ button {
 }
 
 .tabs {
-  display: flex;
-  gap: 5px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
   margin: 0 0 18px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--color-line);
-  overflow-x: auto;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 .tab {
-  flex: 1 0 auto;
-  padding: 9px 10px;
-  min-height: 38px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 0;
   border: none;
   border-radius: var(--radius-sm);
   background-color: transparent;
   color: var(--color-muted);
   font-size: 12px;
   font-weight: 500;
+  text-align: center;
   white-space: nowrap;
   transition: background-color 0.2s, color 0.2s;
 
@@ -206,13 +213,15 @@ button {
   &.active {
     background-color: var(--color-primary);
     color: var(--color-white);
-    font-weight: 600;
+    font-weight: 500;
   }
 }
 
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  align-items: start;
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -226,7 +235,7 @@ button {
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
-  transition: transform 0.2s, border-color 0.2s;
+  transition: border-color 0.2s;
 
   a {
     display: block;
@@ -234,7 +243,6 @@ button {
 
   &:hover {
     border-color: #ADB2A5;
-    transform: translateY(-2px);
   }
 }
 
@@ -242,6 +250,7 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
   aspect-ratio: 5 / 4;
   margin: 0;
   padding: 14px;
@@ -602,7 +611,8 @@ button {
   }
 
   .tab {
-    padding: 8px;
+    padding: 9px 0;
+    font-size: 12px;
   }
 
   .menu-grid {

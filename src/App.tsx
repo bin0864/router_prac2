@@ -6,11 +6,22 @@ import NotFound from './pages/NotFound'
 import DetailPage from './pages/DetailPage'
 import CartPage from './pages/CartPage'
 import Layout from './component/Layout'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { CartItem, Menu } from './type'
 
 function App() {
-  const [cart, setCart] = useState<CartItem[]>([])
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    try {
+      const savedCart = localStorage.getItem('pasta-cart')
+      return savedCart ? JSON.parse(savedCart) : []
+    } catch {
+      return []
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem('pasta-cart', JSON.stringify(cart))
+  }, [cart])
 
   const addToCart = (menu: Menu, count: number) => {
     setCart((prev) => {

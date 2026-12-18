@@ -1,12 +1,16 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { menus } from '../data/menu'
 
-const DetailPage = ({onAdd}) => {
+import type { Menu } from '../type'
+
+type DetailPageProps = { onAdd: (menu: Menu, count: number) => void }
+
+const DetailPage = ({onAdd}: DetailPageProps) => {
   const { id } = useParams()
-  const [count, setCount] = useState(1)
+  const [count, setCount] = useState<number>(1)
   const navigate = useNavigate()
-  const menu = menus.find((m) => m.id == Number(id))
+  const menu = menus.find((m) => m.id === Number(id))
 
   if(!menu){
     return(
@@ -41,9 +45,9 @@ const DetailPage = ({onAdd}) => {
         <div className="qty-row">
           <span>수량</span>
           <div className="qty">
-            <button onClick={()=>setCount(count-1)} disabled={count===1}>-</button>
+            <button onClick={()=>setCount((prev) => prev - 1)} disabled={count===1} aria-label="수량 감소">-</button>
             <span>{count}</span>
-            <button onClick={()=>setCount(count+1)}>+</button>
+            <button onClick={()=>setCount((prev) => prev + 1)} aria-label="수량 증가">+</button>
           </div>
         </div>
         <button className="btn full" onClick={handleAdd}>

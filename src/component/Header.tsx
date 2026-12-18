@@ -1,10 +1,13 @@
-import React from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink } from 'react-router-dom'
 
-const Header = ({cartCount}) => {
+type HeaderProps={
+  cartCount:number
+}
+
+const Header = ({cartCount}:HeaderProps) => {
   return (
     <header className='header'>
-      <h1 className="logo">
+      <h1 className='logo'>
         <Link to="/">
           🍽️PASTA ROOM
         </Link>

@@ -1,8 +1,10 @@
-export const categories = [
+import type { Menu, Tab } from '../type'
+
+export const categories: Tab[] = [
     "전체", "토마토", "크림", "오일", "사이드", "음료"
 ];
 
-export const menus = [
+export const menus: Menu[] = [
     { id: 1, name: "포모도로", category: "토마토", price: 12000, emoji: "🍅", color: "#F3EEEB", desc: "신선한 토마토와 바질의 풍미를 담은 클래식 파스타입니다." },
     { id: 2, name: "아라비아타", category: "토마토", price: 13000, emoji: "🌶️", color: "#F3EEEB", desc: "토마토와 마늘, 페페론치노를 더한 매콤한 파스타입니다." },
     { id: 3, name: "볼로네제", category: "토마토", price: 15000, emoji: "🍝", color: "#F3EEEB", desc: "소고기와 토마토를 오랜 시간 끓여 깊은 풍미를 담았습니다." },

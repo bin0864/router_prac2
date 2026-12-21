@@ -1,16 +1,17 @@
 import { Outlet } from 'react-router-dom'
 import Header from './Header'
-type LayoutProps={
-  cartCount:number
-}
+import { useCart } from '../context/CartContext'
 
-const Layout = ({cartCount}:LayoutProps) => {
+const Layout = () => {
+  const { cartCount } = useCart()
+
   return (
     <div className="layout">
-        <Header cartCount={cartCount}/>
-        <main className="content">
-            <Outlet/>
-        </main>
+      <Header cartCount={cartCount} />
+
+      <main className="content">
+        <Outlet />
+      </main>
     </div>
   )
 }
